@@ -1,0 +1,21 @@
+<h2>User Management</h2>
+
+<form (ngSubmit)="saveUser()">
+  <input [(ngModel)]="User.name" name="name" placeholder="Name" required />
+  <input [(ngModel)]="User.email" name="email" placeholder="Email" required />
+  <input [(ngModel)]="User.phone" name="phone" placeholder="Phone" required />
+
+  <button type="submit">{{ editMode ? 'Update' : 'Add' }}</button>
+  <button type="button" (click)="resetForm()">Clear</button>
+</form>
+
+<hr>
+
+<ul>
+  <li *ngFor="let user of users">
+    <b>{{ user.name }}</b> - {{ user.email }} - {{ user.phone }}
+    <button (click)="editUser(user)">Edit</button>
+    <button (click)="deleteUser(user.id)">Delete</button>
+  </li>
+</ul>
+
